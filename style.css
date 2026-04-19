@@ -1,0 +1,301 @@
+/* --- Global Variables & Resets --- */
+:root {
+    --bg-main: #2B2B2B;
+    --bg-card: #3B3B3B;
+    --accent: #A259FF;
+    --text-main: #FFFFFF;
+    --text-sec: #CCCCCC;
+    --font-sans: 'Work Sans', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    line-height: 1.4;
+}
+
+a {
+    color: var(--text-main);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+a:hover { color: var(--accent); }
+
+ul { list-style: none; }
+
+/* --- Utility Classes --- */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+.section-padding { padding: 80px 0; }
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+.mt-4 { margin-top: 1rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mx-auto { margin: 0 auto; }
+
+/* --- Typography --- */
+h1 { font-size: 4.2rem; font-weight: 600; line-height: 1.1; margin-bottom: 20px;}
+h2 { font-size: 2.3rem; font-weight: 600; margin-bottom: 10px; }
+h3 { font-size: 1.4rem; font-weight: 600; }
+h4 { font-size: 1.2rem; font-weight: 600; }
+p { color: var(--text-sec); font-size: 1.1rem; }
+.font-mono { font-family: var(--font-mono); }
+
+/* --- Buttons --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 30px;
+    border-radius: 20px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    transition: 0.3s ease;
+}
+.btn-primary { background-color: var(--accent); color: white; }
+.btn-primary:hover { background-color: #8c42eb; }
+.btn-outline { background-color: transparent; border: 2px solid var(--accent); color: white; }
+.btn-outline:hover { background-color: var(--accent); }
+.btn-white { background-color: white; color: var(--bg-main); }
+.btn-lg { padding: 18px 50px; font-size: 1.1rem; }
+
+/* --- Placeholders (Rasmlar uchun) --- */
+.img-placeholder { background-color: #858584; border-radius: 20px; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden;}
+.avatar-placeholder { background-color: #858584; border-radius: 50%; }
+.avatar-placeholder.sm { width: 24px; height: 24px; }
+.avatar-placeholder.lg { width: 100px; height: 100px; margin-bottom: 15px;}
+.icon-placeholder { background-color: #CCC; mask-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/></svg>'); -webkit-mask-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/></svg>'); -webkit-mask-size: contain; mask-size: contain; }
+.icon-placeholder.sm { width: 20px; height: 20px; }
+.icon-placeholder.lg { width: 80px; height: 80px; }
+
+/* --- 1. Header --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+}
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-icon { width: 32px; height: 32px; background-color: var(--accent); }
+.nav-links { display: flex; align-items: center; gap: 30px; font-weight: 600;}
+
+/* --- 2. Hero Section --- */
+.hero {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+.hero-text { flex: 1; }
+.hero-text p { margin-bottom: 30px; font-size: 1.3rem; }
+.stats { display: flex; gap: 30px; margin-top: 30px; font-family: var(--font-mono); }
+.stats h3 { font-size: 1.5rem; margin-bottom: 5px;}
+.stats span { font-size: 1rem; color: var(--text-sec); font-family: var(--font-sans); }
+
+.hero-card { flex: 1; background-color: var(--bg-card); border-radius: 20px; overflow: hidden; }
+.hero-img { height: 350px; border-radius: 20px 20px 0 0; }
+.hero-card-info { padding: 20px; }
+.artist-info { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+
+/* --- 3. Trending Section Update --- */
+.trending-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 ta teng ustun */
+    gap: 30px;
+}
+
+.trending-card {
+    width: 100%;
+}
+
+.main-img {
+    height: 330px; /* Asosiy rasm balandligi */
+    margin-bottom: 15px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.main-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Rasmni buzmasdan to'ldiradi */
+}
+
+.sub-imgs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Pastki 2 ta rasm va +1025 tugmasi uchun */
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.sub-imgs .sub, .more-count {
+    height: 100px; /* Pastki kichik kvadratlar balandligi */
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.sub-imgs .sub img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.more-count {
+    background-color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: white;
+    cursor: pointer;
+}
+
+.trending-card h4 {
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+}
+
+/* Artist info qismi */
+.trending-card .artist-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+/* --- 4. Top Creators (Yangilangan) --- */
+.creators-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 ta teng ustun */
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.creator-card {
+    background-color: var(--bg-card);
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.creator-card:hover {
+    transform: scale(1.03); /* Sifatli interaktivlik uchun */
+}
+
+/* Rasm o'lchamini jilovlash (Eng muhim joyi) */
+.avatar-placeholder.lg {
+    width: 120px; /* Rasm o'lchami rasmda 120px atrofida */
+    height: 120px;
+    margin: 0 auto 20px auto; /* Markazga olish va pastdan joy tashlash */
+    border-radius: 50%;
+    overflow: hidden; /* Agar ichidagi img katta bo'lsa kesib tashlaydi */
+}
+
+.avatar-placeholder.lg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Tartib raqami (badge) */
+.rank-badge {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    background-color: var(--bg-main);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 16px;
+    color: var(--text-sec);
+}
+
+.creator-card h4 {
+    margin-bottom: 5px;
+    font-size: 22px;
+}
+
+.creator-card p {
+    font-size: 16px;
+    color: var(--text-sec);
+}
+
+.creator-card p span {
+    color: white;
+    font-family: var(--font-mono);
+}
+/* --- 5. Categories --- */
+.categories-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 40px;}
+.category-card { background-color: var(--bg-card); border-radius: 20px; overflow: hidden; }
+.cat-img { height: 200px; border-radius: 20px 20px 0 0; position: relative;}
+.cat-img::after {content: ''; position: absolute; inset:0; background: rgba(255,255,255,0.1); backdrop-filter: blur(5px);}
+.cat-img .icon-placeholder { position: absolute; z-index: 2; }
+.cat-title { padding: 20px; font-weight: 600; font-size: 1.2rem; }
+
+/* --- 6. Discover More --- */
+.discover-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.discover-card { background-color: var(--bg-card); border-radius: 20px; overflow: hidden; }
+.disc-img { height: 280px; border-radius: 20px 20px 0 0; }
+.disc-info { padding: 20px; }
+.price-info { display: flex; justify-content: space-between; margin-top: 20px; font-family: var(--font-mono); }
+.price-info p { font-size: 0.8rem; font-family: var(--font-sans); margin-bottom: 5px;}
+.price-info .right { text-align: right; }
+
+/* --- 7. NFT Highlight Banner --- */
+.nft-highlight { background-color: #1e1e1e; /* Placeholder rasm o'rniga qora fon */ position: relative; margin: 60px 0; background-image: linear-gradient(180deg, rgba(162, 89, 255, 0) 0%, #A259FF 100%); height: 500px; display: flex; align-items: flex-end;}
+.highlight-overlay { display: flex; justify-content: space-between; align-items: flex-end; width: 100%; padding-bottom: 60px; z-index: 2;}
+.artist-badge { display: inline-flex; align-items: center; gap: 10px; background: var(--bg-card); padding: 10px 20px; border-radius: 20px; margin-bottom: 20px; }
+.highlight-text h2 { font-size: 3rem; margin-bottom: 20px;}
+.highlight-timer { background: rgba(59, 59, 59, 0.5); backdrop-filter: blur(10px); padding: 30px; border-radius: 20px; }
+.highlight-timer p { font-family: var(--font-mono); font-size: 0.8rem; margin-bottom: 10px; color: white;}
+.time-boxes { display: flex; gap: 15px; align-items: center;}
+.time-box h3 { font-family: var(--font-mono); font-size: 2.2rem; font-weight: bold; margin-bottom: 0;}
+.time-box span { font-size: 0.8rem; }
+.colon { font-size: 2rem; font-weight: bold; margin-top: -15px;}
+
+/* --- 8. How It Works --- */
+.works-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.work-card { background-color: var(--bg-card); padding: 30px; border-radius: 20px; text-align: center; }
+.icon-lg { width: 100%; height: 200px; background-color: transparent; margin-bottom: 20px; }
+
+/* --- 9. Subscribe Widget --- */
+.subscribe-card { background-color: var(--bg-card); padding: 40px; border-radius: 20px; display: flex; gap: 40px; align-items: center; }
+.sub-img { flex: 1; height: 300px; }
+.sub-content { flex: 1; }
+.sub-content p { margin: 15px 0 30px 0; }
+.sub-form { display: flex; background: white; border-radius: 20px; padding: 5px; height: 60px;}
+.sub-form input { flex: 1; border: none; padding-left: 20px; outline: none; border-radius: 20px; font-family: var(--font-sans); }
+.sub-form .btn { border-radius: 15px; padding: 0 30px;}
+
+/* --- 10. Footer --- */
+.footer { background-color: var(--bg-card); padding-top: 40px; border-top: 2px solid var(--bg-main); }
+.footer-grid { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 40px; padding-bottom: 30px; border-bottom: 1px solid #858584; }
+.footer-col h3 { font-size: 1.2rem; margin-bottom: 20px; font-family: var(--font-mono); }
+.footer-col a { display: block; margin-bottom: 15px; color: var(--text-sec); }
+.social-icons { display: flex; gap: 10px; margin-top: 15px; }
+.copyright { padding: 20px 0; color: var(--text-sec); font-size: 0.9rem; }
